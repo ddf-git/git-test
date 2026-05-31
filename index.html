@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>四级单词 · 背词助手</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+    <!-- 顶栏 -->
+    <header class="header">
+        <h1>📖 四级单词</h1>
+        <p class="subtitle">CET-4 词汇助手</p>
+    </header>
+
+    <!-- 进度条 -->
+    <div class="progress-bar-wrap">
+        <div class="progress-label">
+            <span id="known-count">0</span> / <span id="total-count">0</span> 已掌握
+        </div>
+        <div class="progress-track">
+            <div id="progress-fill" class="progress-fill" style="width:0%"></div>
+        </div>
+    </div>
+
+    <!-- 标签导航 -->
+    <nav class="tabs">
+        <button class="tab active" data-tab="browse">📚 词库</button>
+        <button class="tab" data-tab="card">🃏 卡片</button>
+        <button class="tab" data-tab="quiz">✍️ 测验</button>
+    </nav>
+
+    <!-- ============ 面板: 词库 ============ -->
+    <section id="panel-browse" class="panel active">
+        <div class="browse-toolbar">
+            <input type="text" id="search-input" class="search-input" placeholder="🔍 搜索单词或中文…" />
+            <select id="category-filter" class="cat-filter">
+                <option value="all">全部类别</option>
+            </select>
+        </div>
+        <div class="word-list" id="word-list"></div>
+    </section>
+
+    <!-- ============ 面板: 卡片 ============ -->
+    <section id="panel-card" class="panel">
+        <div class="card-stats">
+            <span>📊 剩余 <strong id="card-remaining">0</strong></span>
+            <span>✅ 已掌握 <strong id="card-known">0</strong></span>
+        </div>
+        <div class="card-container">
+            <div class="card" id="flashcard">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <span class="card-word" id="card-word">word</span>
+                        <span class="card-hint">点击翻转</span>
+                    </div>
+                    <div class="card-back">
+                        <span class="card-meaning" id="card-meaning">释义</span>
+                        <span class="card-example" id="card-example">例句</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-actions">
+            <button id="card-forgot" class="btn btn-outline">😅 不认识</button>
+            <button id="card-known-btn" class="btn btn-primary">✅ 认识了</button>
+        </div>
+        <div class="card-nav">
+            <button id="card-prev" class="btn btn-sm">◀ 上一个</button>
+            <button id="card-shuffle" class="btn btn-sm">🔀 随机</button>
+            <button id="card-next" class="btn btn-sm">下一个 ▶</button>
+        </div>
+    </section>
+
+    <!-- ============ 面板: 测验 ============ -->
+    <section id="panel-quiz" class="panel">
+        <div class="quiz-stats">
+            <span>第 <strong id="quiz-num">1</strong> / <strong id="quiz-total">10</strong> 题</span>
+            <span>✅ <strong id="quiz-correct">0</strong> 正确</span>
+            <span>❌ <strong id="quiz-wrong">0</strong> 错误</span>
+        </div>
+        <div class="quiz-card">
+            <div class="quiz-question" id="quiz-question">单词</div>
+            <div class="quiz-options" id="quiz-options"></div>
+            <div id="quiz-feedback" class="quiz-feedback"></div>
+        </div>
+        <div class="quiz-actions">
+            <button id="quiz-next" class="btn btn-primary" disabled>下一题 →</button>
+            <button id="quiz-restart" class="btn btn-outline">🔄 重新测验</button>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="footer">
+        <span>💾 进度自动保存至浏览器</span>
+        <button id="reset-progress" class="btn btn-sm btn-outline">重置进度</button>
+    </footer>
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
